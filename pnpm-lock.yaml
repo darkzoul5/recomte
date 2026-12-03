@@ -231,7 +231,7 @@ importers:
         specifier: ^5.4.4
         version: 5.4.4
       sharp:
-        specifier: ^0.35.5
+        specifier: ^0.35.6
         version: 0.35.6
       slugify:
         specifier: ^1.6.9
