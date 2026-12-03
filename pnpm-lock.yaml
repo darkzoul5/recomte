@@ -222,7 +222,7 @@ importers:
         specifier: ^5.12.8
         version: 5.12.8
       filepond:
-        specifier: ^4.32.14
+        specifier: ^4.32.15
         version: 4.32.15
       filepond-plugin-image-preview:
         specifier: ^4.6.12
