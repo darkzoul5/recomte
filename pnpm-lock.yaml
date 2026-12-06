@@ -222,11 +222,11 @@ importers:
         specifier: ^5.12.8
         version: 5.12.8
       filepond:
-        specifier: ^4.32.15
-        version: 4.32.15
+        specifier: ^4.32.16
+        version: 4.32.16
       filepond-plugin-image-preview:
         specifier: ^4.6.12
-        version: 4.6.12(filepond@4.32.15)
+        version: 4.6.12(filepond@4.32.16)
       photoswipe:
         specifier: ^5.4.4
         version: 5.4.4
@@ -998,8 +998,8 @@ packages:
     peerDependencies:
       filepond: '>=4.x <5.x'
 
-  filepond@4.32.15:
-    resolution: {integrity: sha512-p8eRDct0RwPRrKwKd3LMYFC2bfyHFj+jCWU5atChb4E0zpI0D9ibPc3WtpX43oBDlnIZYk5ZbDLTrcldGhcdvA==}
+  filepond@4.32.16:
+    resolution: {integrity: sha512-zzxnWCm0JFvCeognGCvrmPPPOFO2MAa+5knDtBaoSPaMU7poEHHO36BcgveW/rC1kwmrEECZ5a04vNMRbTBlvA==}
 
   find-my-way@9.10.2:
     resolution: {integrity: sha512-gbLMuTm2FV5QiRh/eM0uhL4nyOvbSqqa2K3mASAtkIqxvY8ZmoLOCLMd2syLWT/SyhrvOR7GPxOKj/kcV6o8bg==}
@@ -2206,11 +2206,11 @@ snapshots:
     dependencies:
       flat-cache: 6.1.23
 
-  filepond-plugin-image-preview@4.6.12(filepond@4.32.15):
+  filepond-plugin-image-preview@4.6.12(filepond@4.32.16):
     dependencies:
-      filepond: 4.32.15
+      filepond: 4.32.16
 
-  filepond@4.32.15: {}
+  filepond@4.32.16: {}
 
   find-my-way@9.10.2:
     dependencies:
