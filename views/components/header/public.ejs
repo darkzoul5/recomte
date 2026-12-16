@@ -15,10 +15,10 @@
       ? JSON.stringify(structuredData).replace(/<\//g, '<\\/')
       : '';
   %>
-  <!-- Yandex.Metrika counter --> 
+  <!-- Yandex.Metrika counter -->
   <script src="/public/vendor/yandex-metrika/yandex-metrika.js?v=<%= assetVersion %>"></script>
    <noscript><div><img src="https://mc.yandex.ru/watch/109132511" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-  <!-- /Yandex.Metrika counter -->   
+  <!-- /Yandex.Metrika counter -->
   <link rel="preload" as="image" href="/public/images/top-image.jpg">
   <link rel="icon" type="image/png" sizes="16x16" href="/public/images/favicons/favicon-orange-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/public/images/favicons/favicon-orange-32x32.png">
@@ -43,11 +43,11 @@
   <% if (structuredDataJson) { %>
     <script type="application/ld+json"><%- structuredDataJson %></script>
   <% } %>
-  <link rel="stylesheet" href="/public/css/website.css?v=<%= assetVersion %>-weather-utilities-2">
+  <link rel="stylesheet" href="/public/css/website.css?v=<%= assetVersion %>-weather-utilities-4">
   <link rel="stylesheet" href="/public/css/bulma.css?v=<%= assetVersion %>">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="/public/css/style.css?v=<%= assetVersion %>">
-  <link rel="stylesheet" href="/public/css/header.css?v=<%= assetVersion %>-header-5">
+  <link rel="stylesheet" href="/public/css/header.css?v=<%= assetVersion %>-header-12">
   <link rel="stylesheet" href="/public/css/footer.css?v=<%= assetVersion %>">
 </head>
 <body>
@@ -56,6 +56,7 @@
 <header class="section has-background-image site-header">
   <div class="container">
     <div class="header-top">
+      <div class="header-primary">
       <a class="site-brand" href="/" aria-label="Recomte home">
         <img src="/public/images/favicons/favicon-orange-512x512.png" alt="" width="44" height="44">
         <span>Recomte</span>
@@ -66,24 +67,24 @@
         <a class="navbar-item has-text-white" href="/caravans">Каталог</a>
         <a class="navbar-item has-text-white" href="/contact">Контакты</a>
       </nav>
+      </div>
       <% if (typeof showWeather !== 'undefined' && showWeather) { %>
-        <div class="hidden min-[761px]:block w-[250px] shrink-0 rounded-xl border border-white/20 bg-black/60 p-2.5 text-xs leading-tight text-white shadow-lg backdrop-blur-md" data-weather-widget>
-          <div class="flex items-center justify-between gap-1">
+        <div class="hidden min-[761px]:block w-[260px] max-[1100px]:w-[205px] shrink-0 rounded-lg border border-white/20 bg-slate-950/90 px-3 py-2 text-sm leading-snug !text-white shadow-md" data-weather-widget>
+          <div class="flex items-center justify-between gap-2">
             <div class="grid min-w-0 grid-cols-[auto_1fr] items-baseline gap-x-2">
-              <span class="col-span-2 text-[0.7rem] font-semibold">Погода в Санкт-Петербурге</span>
-              <strong class="text-base text-white" data-weather-temperature>Загрузка…</strong>
-              <span class="truncate text-[0.7rem]" data-weather-condition></span>
+              <strong class="text-lg !text-white" data-weather-temperature>Загрузка…</strong>
+              <span class="truncate text-xs !text-white" data-weather-condition></span>
             </div>
             <img data-weather-icon class="hidden h-9 w-9" width="36" height="36" alt="" aria-hidden="true">
           </div>
-          <div class="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[0.65rem] text-white">
-            <span>Ощущается <strong class="text-white" data-weather-feels-like>—</strong></span>
-            <span>Ветер <strong class="text-white" data-weather-wind>—</strong></span>
-            <span data-weather-humidity-row class="hidden">Влажность <strong class="text-white" data-weather-humidity></strong></span>
+          <div class="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-xs !text-white">
+            <span>Ощ. <strong class="!text-white" data-weather-feels-like>—</strong></span>
+            <span>Ветер <strong class="!text-white" data-weather-wind>—</strong></span>
+            <span data-weather-humidity-row class="hidden">Влажн. <strong class="!text-white" data-weather-humidity></strong></span>
           </div>
-          <p data-weather-stale class="hidden mt-1 text-[0.6rem] text-amber-200"></p>
-          <p data-weather-error class="hidden mt-1 text-[0.65rem] text-red-200">Погода временно недоступна</p>
-          <a class="mt-1 block text-[0.6rem] text-white underline" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">Weather data by OpenWeather</a>
+          <p data-weather-stale class="hidden mt-1 text-xs !text-amber-200"></p>
+          <p data-weather-error class="hidden mt-1 text-xs !text-red-200">Погода временно недоступна</p>
+          <a class="mt-1 block text-[0.65rem] !text-slate-200 hover:!text-white" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">Источник: OpenWeathermap.org</a>
         </div>
       <% } %>
     </div>
