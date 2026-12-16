@@ -7,6 +7,7 @@ import { registerCaravansRoutes } from '../modules/caravans/index.js';
 import {registerCaravanV1Routes} from '../modules/caravans/caravan.v1.routes.js';
 import { registerPagesRoutes } from '../modules/pages/index.js';
 import { registerSitemapRoutes } from '../modules/sitemap/index.js';
+import { registerWeatherRoutes } from '../modules/weather/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.join(__dirname, '..', '..');
@@ -40,6 +41,7 @@ export const buildPublicServer = async () => {
   await registerCaravanV1Routes(fastify);
   await registerPagesRoutes(fastify);
   await registerSitemapRoutes(fastify);
+  await registerWeatherRoutes(fastify);
 
   fastify.get('*', async (request, reply) => {
     return reply.code(404).view('pages/errors/404');

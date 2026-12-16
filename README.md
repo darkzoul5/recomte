@@ -79,6 +79,11 @@ The application loads `.env` at startup. The values below are derived from the r
 | `LOG_LEVEL` | `info` | Default Fastify/Pino log level for both servers. |
 | `PUBLIC_LOG_LEVEL` | `LOG_LEVEL` | Public-server log level override. |
 | `ADMIN_LOG_LEVEL` | `LOG_LEVEL` | Admin-server log level override. |
+| `OPENWEATHER_API_KEY` | unset | Optional OpenWeather API key for the homepage weather widget. The page remains available without it. |
+
+### Homepage weather widget
+
+The homepage shows current weather for Saint Petersburg using OpenWeather. API key from an [OpenWeather account](https://openweathermap.org/appid), then set `OPENWEATHER_API_KEY` in `.env` (or in the deployment environment). The public app container receives variables from the Compose `.env` file. Weather responses are cached for 15 minutes; if OpenWeather is unavailable, cached data can be served stale for up to 2 hours.
 | `AUTH_RATE_LIMIT_WINDOW_MS` | `60000` | Login-route rate-limit window in milliseconds. |
 | `AUTH_RATE_LIMIT_MAX_REQUESTS` | `30` | Maximum login-route requests per rate-limit window. |
 | `LOGIN_ATTEMPT_WINDOW_MS` | `600000` | Failed-login tracking window in milliseconds. |

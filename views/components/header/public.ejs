@@ -65,6 +65,26 @@
         <a class="navbar-item has-text-white" href="/caravans">Каталог</a>
         <a class="navbar-item has-text-white" href="/contact">Контакты</a>
       </nav>
+      <% if (typeof showWeather !== 'undefined' && showWeather) { %>
+        <div class="weather-header-widget" data-weather-widget>
+          <div class="weather-header-main">
+            <div class="weather-header-reading">
+              <span class="weather-header-city">Погода в Санкт-Петербурге</span>
+              <strong data-weather-temperature>Загрузка…</strong>
+              <span data-weather-condition></span>
+            </div>
+            <img data-weather-icon class="is-hidden" width="48" height="48" alt="" aria-hidden="true">
+          </div>
+          <div class="weather-header-details">
+            <span>Ощущается <strong data-weather-feels-like>—</strong></span>
+            <span>Ветер <strong data-weather-wind>—</strong></span>
+            <span data-weather-humidity-row class="is-hidden">Влажность <strong data-weather-humidity></strong></span>
+          </div>
+          <p data-weather-stale class="is-hidden weather-header-stale"></p>
+          <p data-weather-error class="is-hidden weather-header-error">Погода временно недоступна</p>
+          <a class="weather-header-attribution" href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">Weather data by OpenWeather</a>
+        </div>
+      <% } %>
     </div>
     <input id="mobile-menu-toggle" class="mobile-menu-toggle-checkbox" type="checkbox" hidden>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильное меню">

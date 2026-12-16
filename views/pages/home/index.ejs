@@ -1,4 +1,7 @@
-<%- include('../../components/header/public', { title: 'Главная' }) %>
+<%- include('../../components/header/public', { title: 'Главная', showWeather: true }) %>
+
+
+
 
 <!-- Сaravans Section -->
 <section class="section">
@@ -47,4 +50,5 @@
   </div>
 </section>
 
+<script defer src="/public/js/weather.js?v=<%= assetVersion %>"></script>
 <%- include('../../components/footer/public') %>

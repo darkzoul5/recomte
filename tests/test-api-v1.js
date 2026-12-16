@@ -11,6 +11,7 @@ process.env.STORAGE_ROOT = tempRoot;
 process.env.DB_PATH = path.join(tempRoot, 'db', 'app.db');
 process.env.ADMIN_USERNAME = 'api-v1-admin';
 process.env.ADMIN_PASSWORD = 'api-v1-password-123';
+process.env.OPENWEATHER_API_KEY = '';
 
 const extractCookies = (setCookieHeaders = []) => (Array.isArray(setCookieHeaders) ? setCookieHeaders : [setCookieHeaders])
   .filter((header) => typeof header === 'string')
@@ -39,6 +40,17 @@ const main = async () => {
       camper_season: 'summer',
       features: {}
     });
+
+    const homepage = await publicServer.inject({ method: 'GET', url: '/' });
+    assert.equal(homepage.statusCode, 200);
+    assert.match(homepage.body, /data-weather-widget/);
+    assert.match(homepage.body, /\/public\/js\/weather\.js\?v=/);
+    assert.ok(homepage.body.indexOf('data-weather-widget') < homepage.body.indexOf('<h1'));
+    assert.match(homepage.body, /Нет предложений в данный момент/);
+
+    const unavailableWeather = await publicServer.inject({ method: 'GET', url: '/api/weather' });
+    assert.equal(unavailableWeather.statusCode, 503);
+    assert.deepEqual(parseResponse(unavailableWeather), { error: 'weather_unavailable' });
 
     const apiVersion = await publicServer.inject({
       method: 'GET',
