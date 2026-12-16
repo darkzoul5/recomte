@@ -1,92 +1,36 @@
-/* Header with background image */
 header.has-background-image {
+  position: relative;
+  padding: 1.25rem 0 !important;
   background-image: url('/public/images/top-image.jpg');
   background-size: cover;
-  background-position: bottom center;
+  background-position: center 58%;
   background-attachment: scroll;
-  position: relative;
 }
-
 header.has-background-image::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.3);
-  z-index: 0;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7,15,12,.72), rgba(7,15,12,.30) 55%, rgba(7,15,12,.62));
 }
-
 header.has-background-image .container { position: relative; z-index: 1; }
-
-/* Logo text contrast */
-header.has-background-image .title {
-  color: white;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+.site-header .container { max-width: 1440px; }
+.site-header .header-top { display:flex; align-items:center; gap:1.25rem; }
+.site-brand { display:inline-flex; align-items:center; gap:.65rem; color:#fff; font-size:1.9rem; font-weight:700; letter-spacing:-.025em; text-decoration:none; white-space:nowrap; text-shadow:0 2px 8px rgba(0,0,0,.4); }
+.site-brand:hover { color:#fff; }
+.site-brand img { display:block; width:44px; height:44px; object-fit:contain; }
+.site-header .desktop-menu { display:inline-flex; align-items:center; gap:.2rem; margin-left:auto; padding:.35rem; border:1px solid rgba(255,255,255,.18); border-radius:.75rem; background:rgba(8,15,12,.55); backdrop-filter:blur(10px); }
+.site-header .desktop-menu .navbar-item { padding:.65rem .95rem; border-radius:.5rem; color:#fff; font-size:.95rem; font-weight:600; transition:background-color .15s ease; }
+.site-header .desktop-menu .navbar-item:hover { color:#fff; background:rgba(255,255,255,.13); }
+.mobile-menu-button { display:none; color:#fff; background:rgba(8,15,12,.55); border:1px solid rgba(255,255,255,.25); border-radius:.55rem; padding:.55rem .85rem; font-size:.8rem; cursor:pointer; letter-spacing:.04em; }
+.mobile-menu { display:none; flex-direction:column; gap:.5rem; position:absolute; top:calc(100% + .5rem); left:0; right:0; width:100%; padding:1rem 1.25rem; border:1px solid rgba(255,255,255,.14); border-radius:.75rem; background:rgba(8,15,12,.96); z-index:2; }
+.mobile-menu a { color:#fff; text-decoration:none; padding:.55rem .25rem; }
+#mobile-menu-toggle:checked + .mobile-menu { display:flex; }
+@media screen and (max-width:760px) {
+  .site-header { padding:1rem 0 !important; }
+  .site-header .header-top { justify-content:space-between; }
+  .site-brand { font-size:1.55rem; }
+  .site-brand img { width:38px; height:38px; }
+  .site-header .desktop-menu { display:none !important; }
+  .mobile-menu-button { display:inline-flex; align-items:center; justify-content:center; }
+  .weather-header-widget { display:none !important; }
 }
-
-header.has-background-image .title img {
-  display: inline-block;
-}
-
-/* Small-screen header layout (<=600px) */
-@media screen and (max-width: 600px) {
-  header.has-background-image { padding: 1.5rem 0 !important; }
-  header.has-background-image .title { margin-bottom: 2rem !important; margin-top: 0.5rem !important; }
-  header.has-background-image .navbar { justify-content: center !important; gap: 1rem !important; font-size: 0.9rem; padding: 0.75rem !important; width: 100%; max-width: 100%; }
-  header.has-background-image .navbar-item { padding: 0.5rem 0.5rem !important; }
-  header.has-background-image .title img { height: 1.3em !important; }
-}
-
-/* Mobile hamburger menu */
-.mobile-menu-button {
-  display: none;
-  color: white;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 0.5rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  gap: 0.75rem;
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  left: 0; right: 0; width: 100%;
-  background-color: rgba(0, 0, 0, 0.92);
-  padding: 1rem 1.25rem;
-  border-radius: 0 0 0.75rem 0.75rem;
-  z-index: 2;
-}
-
-#mobile-menu-toggle:checked + .mobile-menu { display: flex; }
-
-@media screen and (max-width: 600px) {
-  .desktop-menu { display: none !important; }
-  .mobile-menu-button { display: inline-flex; align-items: center; justify-content: center; }
-  .header-top { flex-wrap: wrap; gap: 1rem; }
-  .header-top > div { min-width: 0; }
-}
-
-.mobile-menu a { color: white; text-decoration: none; padding: 0.5rem 0; }
-
-#mobile-menu-toggle:checked + .mobile-menu { display: flex; }
-
-.weather-header-widget { width: 290px; flex: 0 0 290px; margin-left: 1rem; padding: 0.65rem 0.8rem; border-radius: 0.5rem; background: rgba(0,0,0,.72); color: #fff; font-size: .8rem; line-height: 1.25; }
-.weather-header-main, .weather-header-details { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
-.weather-header-reading { display: grid; gap: .15rem; min-width: 0; }
-.weather-header-city { font-size: .85rem; font-weight: 600; }
-.weather-header-reading [data-weather-temperature] { font-size: 1.15rem; }
-.weather-header-reading [data-weather-condition] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.weather-header-details { justify-content: flex-start; flex-wrap: wrap; margin-top: .25rem; }
-.weather-header-stale, .weather-header-error, .weather-header-attribution { display: block; margin-top: .3rem; font-size: .7rem; }
-.weather-header-stale { color: #ffe08a; } .weather-header-error { color: #f5b7b1; } .weather-header-attribution { color: #fff; text-decoration: underline; }
-@media screen and (max-width: 1100px) { .weather-header-widget { width: 250px; flex-basis: 250px; } .header-top { gap: .5rem; } }
-@media screen and (max-width: 767px) { .weather-header-widget { display: none !important; } }

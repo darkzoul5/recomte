@@ -46,20 +46,20 @@ if (widget) {
       wind.textContent = `${Math.round(data.windSpeed)} м/с`;
       icon.src = `https://openweathermap.org/img/wn/${data.icon}@2x.png`;
       icon.alt = '';
-      icon.classList.remove('is-hidden');
+      icon.classList.remove('hidden');
 
       if (Number.isFinite(data.humidity)) {
         humidity.textContent = `${Math.round(data.humidity)}%`;
-        humidityRow.classList.remove('is-hidden');
+        humidityRow.classList.remove('hidden');
       }
 
       if (data.stale) {
         staleNotice.textContent = `Данные устарели. Наблюдение: ${formatObservedAt(data.observedAt)} (МСК).`;
-        staleNotice.classList.remove('is-hidden');
+        staleNotice.classList.remove('hidden');
       }
     })
     .catch(() => {
-      temperature.classList.add('is-hidden');
-      errorNotice.classList.remove('is-hidden');
+      temperature.classList.add('hidden');
+      errorNotice.classList.remove('hidden');
     });
 }

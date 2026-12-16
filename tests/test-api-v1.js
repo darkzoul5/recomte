@@ -43,6 +43,8 @@ const main = async () => {
 
     const homepage = await publicServer.inject({ method: 'GET', url: '/' });
     assert.equal(homepage.statusCode, 200);
+    assert.match(homepage.body, /website\.css\?v=.*-weather-utilities-2/);
+    assert.match(homepage.body, /class="hidden min-\[761px\]:block w-\[250px\]/);
     assert.match(homepage.body, /data-weather-widget/);
     assert.match(homepage.body, /\/public\/js\/weather\.js\?v=/);
     assert.ok(homepage.body.indexOf('data-weather-widget') < homepage.body.indexOf('<h1'));
