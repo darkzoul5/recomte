@@ -63,32 +63,10 @@ Prepare the project for future scaling if needed.
 ### Option B — Hybrid frontend upgrade
 
 - Keep Node backend
-- Add React or Vue for admin dashboard only
+- Add Vue for admin dashboard only
 
 #### Best for
 
 - complex admin UI
 - interactive dashboards
 - better frontend UX without full rewrite
-
----
-
-### Option C — Full migration 
-
-- Move frontend to Next.js
-- Backend becomes API-only
-- Full modern fullstack architecture
-
-#### Best for
-
-- large SaaS products
-- SEO-heavy platforms
-- highly dynamic frontend applications
-
----
-
-### Result
-
-- System prepared for scaling
-- No forced migration
-- Flexibility for future growth
