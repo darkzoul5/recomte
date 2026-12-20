@@ -45,6 +45,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build frontend
+        run: pnpm build
+
+      - name: Run Vite asset helper tests
+        run: node --experimental-strip-types tests/test-vite-assets.js
+
       - name: Run SQL injection tests
         run: node --experimental-strip-types tests/test-sql-injection.js
 

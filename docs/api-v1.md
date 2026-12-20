@@ -1,13 +1,13 @@
-# Versioned REST API
+# REST API
 
-The versioned API is available under `/api/v1/`. Public and administrative endpoints are served by separate Fastify servers:
+The API is available under `/api/v1/`. Public and administrative endpoints are served by separate Fastify servers:
 
 | Server | Default base URL | Endpoints |
 | --- | --- | --- |
 | Public | `http://localhost:3000` | Public catalogue and version endpoints |
 | Admin | `http://localhost:3001` | Authenticated catalogue management endpoints |
 
-The existing unversioned endpoints remain available for backward compatibility.
+The existing unversioned endpoints (/api/) remain available for backward compatibility.
 
 ## Response format
 

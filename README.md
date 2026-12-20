@@ -1,6 +1,7 @@
 ![Status](https://uptime.darkzoul.org/api/badge/1/status?style=for-the-badge)
 ![Uptime](https://uptime.darkzoul.org/api/badge/1/uptime?style=for-the-badge)
 ![Cert-exp](https://uptime.darkzoul.org/api/badge/1/cert-exp?style=for-the-badge)
+
 # Recomte
 
 Recomte is a full-stack web application for presenting and managing a caravan sales catalogue. It has a public, server-rendered catalogue and detail pages alongside a separate authenticated administration interface for inventory and images.
@@ -25,14 +26,14 @@ Recomte is a full-stack web application for presenting and managing a caravan sa
 | Rendering | EJS server-rendered templates |
 | Data | SQLite via `better-sqlite3` |
 | Authentication | `@fastify/session` with Argon2 password hashes |
-| Front end | Tailwind CSS, FilePond, PhotoSwipe, and SortableJS |
+| Front end | Tailwind CSS, Vite, FilePond, PhotoSwipe, and SortableJS |
 | Image processing | Sharp |
 | Quality | ESLint and Node-based integration/security tests |
 | Operations | Docker Compose, Bash deployment scripts, and Renovate |
 
 ## Quick start
 
-Requirements: Node.js, Corepack, and pnpm. SQLite is embedded through `better-sqlite3`; a separate database server is not required.
+Requirements: Node.js 26.15.1 (see `.node-version`), Corepack, and pnpm. SQLite is embedded through `better-sqlite3`; a separate database server is not required.
 
 ```bash
 corepack enable
@@ -42,10 +43,12 @@ pnpm install
 Copy `.env.example` to `.env` (`Copy-Item .env.example .env` in PowerShell; `cp .env.example .env` on macOS/Linux), then set real credentials and a random session secret before starting the application:
 
 ```bash
-pnpm start
+pnpm dev
 ```
 
-`pnpm start` runs both servers:
+`pnpm dev` runs both Fastify servers and Vite. Vite serves frontend source directly, so no production build is needed first. No additional Vite environment variable is required; the dev command configures the app to use Vite.
+
+`pnpm start` runs the Fastify servers without Vite and requires a prior `pnpm build`.
 
 | Service | Default address |
 | --- | --- |
@@ -53,6 +56,8 @@ pnpm start
 | Admin site | `http://localhost:3001` |
 
 To run just one service, use `pnpm start:public` or `pnpm start:admin`.
+
+`pnpm build` creates the production frontend bundle and manifest used by Docker and CI. Tailwind CSS remains a separate build step (`pnpm css:build`).
 
 ## Environment configuration
 
@@ -125,6 +130,7 @@ pnpm admin:passwd   # reset an admin password
 ## Development and verification
 
 ```bash
+pnpm build
 pnpm lint
 pnpm css:build
 pnpm css:watch

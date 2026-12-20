@@ -46,5 +46,8 @@ jobs:
       - name: Build CSS
         run: pnpm css:build
 
+      - name: Build frontend
+        run: pnpm build
+
       - name: Run lint
         run: pnpm lint

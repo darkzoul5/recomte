@@ -5,6 +5,7 @@ data/app.db
 storage
 docker/.env
 public/images/caravans
+public/build
 public/css/website.css
 campersite.code-workspace
 # Docker & Deployment
@@ -17,3 +18,4 @@ version.json
 hooks
 .vscode
 .roo
+docs/plans

@@ -15,6 +15,8 @@ import {
   getSiteUrl
 } from '../utils/site-url.js';
 import { getCaravanImagesDir } from '../utils/storage-paths.js';
+import { createViteAssetHelper } from '../utils/vite-assets.js';
+import { VITE_DEV_SERVER_URL } from '../utils/vite-config.js';
 
 const SESSION_MAX_AGE = 60 * 60 * 1000; // 1 hour in milliseconds
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -225,6 +227,12 @@ export const registerCommonPlugins = async (fastify, { rootDir, isAdminServer = 
   const siteUrl = getSiteUrl();
   const siteHost = getSiteHost();
   const siteOrigin = getSiteOrigin();
+  const useViteDevServer = process.env.NODE_ENV !== 'production'
+    && process.env.VITE_DEV_SERVER_ENABLED === 'true';
+  const viteAssetTags = createViteAssetHelper({
+    rootDir,
+    isDevelopment: useViteDevServer
+  });
 
   fastify.get('/api/version', { logLevel: 'silent' }, async (_request, reply) => {
     reply.header('Cache-Control', 'no-store');
@@ -270,13 +278,29 @@ export const registerCommonPlugins = async (fastify, { rootDir, isAdminServer = 
   const frameSrcValues = isAdminServer
     ? ["'self'", 'https://yandex.ru', siteOrigin]
     : ["'self'", 'https://yandex.ru'];
+  const viteDevHttpOrigins = isAdminServer && useViteDevServer
+    ? [VITE_DEV_SERVER_URL]
+    : [];
+  const viteDevWebSocketOrigins = viteDevHttpOrigins.map((origin) =>
+    origin.replace('http://', 'ws://')
+  );
 
   const cspHeader = [
     "default-src 'self'",
     "img-src 'self' https: data: blob:",
-    "style-src 'self' 'unsafe-inline' https:",
-    "script-src 'self' https: ",
-    "connect-src 'self' https://mc.yandex.ru https://mc.yandex.com wss://mc.yandex.com/solid.ws",
+    ["style-src", "'self'", "'unsafe-inline'", 'https:', ...viteDevHttpOrigins]
+      .join(' '),
+    ["script-src", "'self'", 'https:', ...viteDevHttpOrigins]
+      .join(' '),
+    [
+      "connect-src",
+      "'self'",
+      'https://mc.yandex.ru',
+      'https://mc.yandex.com',
+      'wss://mc.yandex.com/solid.ws',
+      ...viteDevHttpOrigins,
+      ...viteDevWebSocketOrigins
+    ].join(' '),
     "worker-src 'self' blob: https:",
     "font-src 'self' https: data:",
     `frame-src ${frameSrcValues.join(' ')}`,
@@ -415,7 +439,8 @@ export const registerCommonPlugins = async (fastify, { rootDir, isAdminServer = 
       appVersion,
       assetVersion,
       siteUrl,
-      siteHost
+      siteHost,
+      viteAssetTags
     }
   });
 };

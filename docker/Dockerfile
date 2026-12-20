@@ -19,6 +19,9 @@ RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
 # Build generated CSS while the source templates are available
 COPY public/ ./public
 COPY views/ ./views
+COPY src/ ./src
+COPY vite.config.js ./vite.config.js
+RUN pnpm build
 RUN pnpm css:build
 
 # Keep only runtime dependencies in the final image
@@ -44,11 +47,11 @@ COPY --from=builder --chown=deploy:deploy /app/node_modules ./node_modules
 
 # Copy necessary application files
 COPY db/ ./db
+COPY --from=builder --chown=deploy:deploy /app/src ./src
 
 COPY --from=builder --chown=deploy:deploy /app/public ./public
 COPY --chmod=755 docker/entrypoint.sh .
 COPY scripts/ ./scripts
-COPY src/ ./src
 COPY views/ ./views
 
 COPY version.json .
