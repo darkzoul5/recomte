@@ -1,7 +1,6 @@
 <%- include('../../components/header/admin', { title: isNew ? 'Новая Прицеп-дача' : 'Редактировать' }) %>
 
-<link rel="stylesheet" href="/public/vendor/filepond/filepond.min.css?v=<%= assetVersion %>">
-<link rel="stylesheet" href="/public/vendor/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css?v=<%= assetVersion %>">
+<%- viteAssetTags('src/client/filepond.js') %>
 
 <div class="admin-header">
   <h1><i class="fas fa-edit"></i> <%= isNew ? 'Новая Прицеп-дача' : 'Редактировать: ' + caravan.title %></h1>
@@ -483,7 +482,9 @@
     <div class="form-row">
       <div class="form-group" style="grid-column: 1 / -1;">
         <label>Добавить изображения</label>
-        <input type="file" id="fileInput" name="images" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+        <file-pond noattribution>
+          <input type="file" id="fileInput" name="images" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+        </file-pond>
       </div>
     </div>
   </div>
@@ -518,8 +519,6 @@
 <!-- Page-specific logic: deletion toggles, ordering, FilePond setup -->
 <script src="/public/js/bed-types.js?v=<%= assetVersion %>"></script>
 <script src="/public/js/multi-select.js?v=<%= assetVersion %>"></script>
-<script src="/public/vendor/filepond/filepond.min.js?v=<%= assetVersion %>"></script>
-<script src="/public/vendor/filepond-plugin-image-preview/filepond-plugin-image-preview.min.js?v=<%= assetVersion %>"></script>
 <script src="/public/vendor/sortablejs/Sortable.min.js?v=<%= assetVersion %>"></script>
 <script src="/public/js/admin-edit.js?v=<%= assetVersion %>"></script>
 

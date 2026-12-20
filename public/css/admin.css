@@ -8,6 +8,10 @@
   min-height: 100vh;
 }
 
+file-pond::part(entry-media) {
+  max-height: 180px;
+}
+
 .admin-page.admin-site-frame-open .admin-section .container,
 .admin-page.admin-site-frame-open .footer {
   display: none;

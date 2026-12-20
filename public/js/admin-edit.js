@@ -181,29 +181,6 @@ document.addEventListener('DOMContentLoaded', function() {
     updateImageOrderInput();
   }
 
-  // FilePond upload queue
-  const fileInput = document.getElementById('fileInput');
-
-  if (fileInput && window.FilePond) {
-    if (window.FilePondPluginImagePreview) {
-      window.FilePond.registerPlugin(window.FilePondPluginImagePreview);
-    }
-
-    window.FilePond.create(fileInput, {
-      allowMultiple: true,
-      allowReorder: true,
-      instantUpload: false,
-      storeAsFile: true,
-      credits: false,
-      imagePreviewMaxHeight: 180,
-      labelIdle: 'Перетащите изображения сюда или нажмите, чтобы выбрать',
-      labelFileLoading: 'Загрузка...',
-      labelFileLoadError: 'Ошибка загрузки',
-      labelTapToCancel: 'Отменить',
-      labelTapToRetry: 'Повторить'
-    });
-  }
-
   // Attach close handlers to error messages
   document.querySelectorAll('.admin-error .delete').forEach(btn => {
     btn.addEventListener('click', (e) => {
