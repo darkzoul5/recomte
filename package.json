@@ -24,7 +24,7 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
-    "@fastify/compress": "^9.4.2",
+    "@fastify/compress": "^9.4.3",
     "@fastify/cookie": "^11.1.6",
     "@fastify/formbody": "^9.0.2",
     "@fastify/multipart": "^10.1.10",
