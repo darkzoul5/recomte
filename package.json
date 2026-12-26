@@ -36,7 +36,7 @@
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "fastify": "^5.12.10",
-    "filepond": "^5.0.7",
+    "filepond": "^5.0.8",
     "photoswipe": "^5.4.4",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",
