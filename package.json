@@ -4,7 +4,7 @@
   "description": "European caravan sales platform",
   "main": "src/server/index.js",
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "node scripts/dev.js",
     "build": "vite build",
